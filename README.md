@@ -1,15 +1,26 @@
 # Secure File-Sharing Web Application on AWS
 
-**Secure, Scalable, and Serverless.**
+A Flask web app on AWS that uploads a file to S3 and emails up to 5 people a download link that expires in 24 hours.
 
 ## Overview
 This project is a secure file-sharing web application architected on AWS. It uses **Python Flask** on **EC2** for the backend, **S3** for scalable file storage, **RDS (MySQL)** for metadata management, and **AWS Lambda/SES** for a decoupled, serverless notification system.
 
+## At a glance
+
+| What | Number |
+|---|---|
+| AWS services connected | **5**: EC2, S3, RDS (MySQL), Lambda, SES |
+| Recipients per upload | Up to **5**, each emailed the download link |
+| Download link lifetime | **24 hours** (pre-signed S3 URL) |
+| Email delivery | **Asynchronous**: the upload returns without waiting for the email (Lambda event invocation) |
+| Backend | One Flask service, **111 lines** of Python |
+
 ## Key Features
-*   **Scalable Compute**: Deployed on AWS EC2 with Auto Scaling potential.
-*   **Secure Storage**: Uses AWS S3 for object storage with presigned URLs (optional/future).
-*   **Managed Database**: AWS RDS (MySQL) for robust data integrity.
-*   **Serverless Notifications**: Decoupled architecture using AWS Lambda triggered by S3 events (or API) to send emails via SES.
+*   **Compute**: Flask backend deployed on AWS EC2.
+*   **Secure Storage**: Files are stored in S3 under unique UUID keys and shared through pre-signed links that expire after 24 hours.
+*   **Managed Database**: Every upload (file ID, name, S3 key, link and recipients) is recorded in AWS RDS (MySQL).
+*   **Serverless Notifications**: After an upload, the app invokes an AWS Lambda function asynchronously, which emails each recipient through SES.
+*   **Input Checks**: Uploads with no file, no recipients or more than 5 recipients are rejected.
 *   **Security**: Implemented IAM Roles and Security Groups for least-privilege access.
 
 ## Architecture
