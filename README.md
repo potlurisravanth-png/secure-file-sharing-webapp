@@ -1,6 +1,6 @@
 # Secure File-Sharing Web Application on AWS
 
-**Secure, Scalable, and Serverless.**
+A Flask web app on AWS that uploads a file to S3 and emails up to 5 people a download link that expires in 24 hours.
 
 ## Overview
 This project is a secure file-sharing web application architected on AWS. It uses **Python Flask** on **EC2** for the backend, **S3** for scalable file storage, **RDS (MySQL)** for metadata management, and **AWS Lambda/SES** for a decoupled, serverless notification system.
